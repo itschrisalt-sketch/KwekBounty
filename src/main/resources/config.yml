@@ -1,0 +1,70 @@
+# KwekBounty configuration - all messages use MiniMessage format
+# https://docs.advntr.dev/minimessage/format.html
+
+currency-symbol: "₱"
+
+# Smallest / biggest amount a player can add in one go (max-amount 0 = no limit)
+min-amount: 1000
+max-amount: 0
+
+# Can players put a bounty on themselves?
+allow-self: false
+
+# Percent of the bounty the server keeps when a bounty is claimed (0 = killer gets everything)
+claim-tax-percent: 0
+
+# Broadcast to the whole server?
+broadcast-on-place: true
+broadcast-on-claim: true
+
+# Give the killer the victim's player head as a trophy
+reward-head: true
+
+# Remind players about their bounty when they join
+notify-on-join: true
+
+messages:
+  prefix: '<gold><bold>BOUNTY</bold> <dark_gray>»</dark_gray> <gray>'
+  no-permission: '<red>You do not have permission to do that.'
+  players-only: '<red>Only players can use that.'
+  usage: '<red>Usage: <yellow>/bounty \<player> \<amount></yellow> <gray>or <yellow>/bounty list'
+  player-not-found: '<red>Player <yellow>{player}</yellow> was not found. They must have joined the server before.'
+  invalid-amount: '<red>Invalid amount. Examples: <yellow>5000</yellow>, <yellow>250k</yellow>, <yellow>1.5m</yellow>'
+  too-low: '<red>The minimum bounty is <green>{min}</green>.'
+  too-high: '<red>The maximum bounty is <green>{max}</green>.'
+  not-enough-money: '<red>You do not have enough money. You need <green>{amount}</green>.'
+  cannot-self: '<red>You cannot put a bounty on yourself.'
+  economy-missing: '<red>The economy is unavailable right now. Tell an admin.'
+  payment-failed: '<red>Payment failed: {error}'
+  placed: 'You placed <green>{amount}</green> on <gold>{player}</gold>. Their bounty is now <green>{total}</green>.'
+  placed-target: '<red>Someone placed a bounty on your head! <gray>Your bounty is now <green>{total}</green>.'
+  broadcast-placed: '<yellow>{placer}</yellow> put <green>{amount}</green> on <gold>{player}</gold>! Total bounty: <green>{total}</green>'
+  broadcast-claimed: '<gold><bold>BOUNTY CLAIMED</bold> <yellow>{killer}</yellow> <gray>killed <red>{player}</red> <gray>and collected <green>{amount}</green><gray>!'
+  claimed-title: '<gold><bold>BOUNTY CLAIMED'
+  claimed-subtitle: '<green>+{amount}'
+  no-bounty: '<gold>{player}</gold> has no bounty.'
+  check: '<gold>{player}</gold> has a bounty of <green>{total}</green> from <yellow>{placedby}</yellow>.'
+  join-notify: '<red>You have a <green>{total}</green> <red>bounty on your head. Watch your back!'
+  removed: 'Removed the bounty on <gold>{player}</gold> and refunded <yellow>{placedby}</yellow>.'
+  reloaded: '<green>Config reloaded.'
+  click-add: '<yellow>Click here</yellow> to add to the bounty on <gold>{player}</gold> and type an amount.'
+  gui-title: '<gold><bold>BOUNTIES</bold> <dark_gray>({page}/{pages})'
+  gui-name: '<gold><bold>{player}'
+  gui-lore:
+    - '<gray>Bounty: <green>{total}'
+    - '<gray>Placed by: <yellow>{placedby}'
+    - '<gray>Top: <yellow>{top} <green>{topamount}'
+    - '<gray>Online: {online}'
+    - ''
+    - '<yellow>Click to add to it'
+  gui-info-lore:
+    - '<gray>Use <yellow>/bounty \<player> \<amount>'
+    - '<gray>to put a price on any head.'
+    - ''
+    - '<gray>Many players can add to one bounty.'
+    - '<gray>The killer takes it all!'
+  help:
+    - '<gold><bold>KwekNation Bounties'
+    - '<yellow>/bounty \<player> \<amount> <gray>- put a bounty on a player'
+    - '<yellow>/bounty list <gray>- open the bounty board'
+    - '<yellow>/bounty check \<player> <gray>- see a player''s bounty'
