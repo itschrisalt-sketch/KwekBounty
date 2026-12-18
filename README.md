@@ -22,4 +22,4 @@ Player bounties with a GUI board for **Paper 1.21 – 26.x** (KwekNation style).
 - [Vault](https://www.spigotmc.org/resources/vault.34315/) + any economy plugin (EssentialsX, CMI, ...)
 
 ## Building
-`mvn package` -> `target/KwekBounty.jar` (GitHub Actions does this automatically).
+`mvn package` -> `target/KwekBounty.jar`
