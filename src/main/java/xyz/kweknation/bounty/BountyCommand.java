@@ -50,6 +50,7 @@ public final class BountyCommand implements CommandExecutor, TabCompleter {
             case "stats" -> stats(sender, args);
             case "remove" -> remove(sender, args);
             case "server" -> server(sender, args);
+            case "resetstats" -> resetStats(sender, args);
             case "reload" -> reload(sender);
             default -> place(sender, args);
         }
@@ -168,6 +169,39 @@ public final class BountyCommand implements CommandExecutor, TabCompleter {
             }
         }
         m.send(sender, "removed", "player", name, "placedby", Messages.players(b.contributors()));
+    }
+
+    /** /bounty resetstats <player> | /bounty resetstats all confirm */
+    private void resetStats(CommandSender sender, String[] args) {
+        Messages m = plugin.messages();
+        if (!sender.hasPermission("kwekbounty.admin")) {
+            m.send(sender, "no-permission");
+            return;
+        }
+        if (args.length < 2) {
+            m.send(sender, "usage");
+            return;
+        }
+        if (args[1].equalsIgnoreCase("all")) {
+            if (args.length < 3 || !args[2].equalsIgnoreCase("confirm")) {
+                m.send(sender, "stats-reset-confirm");
+                return;
+            }
+            int n = plugin.manager().resetAllStats();
+            m.send(sender, "stats-reset-all", "count", String.valueOf(n));
+            return;
+        }
+        OfflinePlayer target = resolve(args[1]);
+        if (target == null) {
+            m.send(sender, "player-not-found", "player", args[1]);
+            return;
+        }
+        String name = plugin.nameOf(target.getUniqueId());
+        if (plugin.manager().resetStats(target.getUniqueId())) {
+            m.send(sender, "stats-reset", "player", name);
+        } else {
+            m.send(sender, "stats-reset-none", "player", name);
+        }
     }
 
     private void reload(CommandSender sender) {
@@ -360,7 +394,7 @@ public final class BountyCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             String prefix = args[0].toLowerCase(Locale.ROOT);
             List<String> options = new ArrayList<>(List.of("list", "check", "top", "stats", "help"));
-            if (admin) options.addAll(List.of("remove", "server", "reload"));
+            if (admin) options.addAll(List.of("remove", "server", "resetstats", "reload"));
             for (Player p : Bukkit.getOnlinePlayers()) options.add(p.getName());
             for (String o : options) if (o.toLowerCase(Locale.ROOT).startsWith(prefix)) out.add(o);
         } else if (args.length == 2) {
@@ -374,6 +408,10 @@ public final class BountyCommand implements CommandExecutor, TabCompleter {
                 case "stats", "server" -> {
                     for (Player p : Bukkit.getOnlinePlayers()) options.add(p.getName());
                 }
+                case "resetstats" -> {
+                    options.add("all");
+                    for (Player p : Bukkit.getOnlinePlayers()) options.add(p.getName());
+                }
                 case "list", "board", "gui", "top", "help", "reload" -> { }
                 default -> options.addAll(List.of("1000", "5000", "10000", "50k", "100k", "1m"));
             }
@@ -384,7 +422,9 @@ public final class BountyCommand implements CommandExecutor, TabCompleter {
             List<String> options = new ArrayList<>();
             if (sub.equals("server")) {
                 options.addAll(List.of("1000", "10k", "100k", "1m"));
-            } else if (!List.of("list", "board", "gui", "check", "top", "stats", "help", "remove", "reload")
+            } else if (sub.equals("resetstats")) {
+                if (args[1].equalsIgnoreCase("all")) options.add("confirm");
+            } else if (!List.of("list", "board", "gui", "check", "top", "stats", "help", "remove", "reload", "resetstats")
                     .contains(sub) && sender.hasPermission("kwekbounty.anonymous")
                     && plugin.getConfig().getBoolean("allow-anonymous", true)) {
                 options.add("anon");

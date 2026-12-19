@@ -109,6 +109,10 @@ messages:
   join-notify: '<error><bold><sc:"wanted"></bold> <text>You have a <money>{total}</money> <text>bounty on your head. Watch your back!'
   removed: '<text>Removed the bounty on <primary>{player}</primary> <text>and refunded <secondary>{placedby}</secondary><text>.'
   reloaded: '<success>Config reloaded.'
+  stats-reset: '<text>Reset the hunter stats of <primary>{player}</primary><text>.'
+  stats-reset-none: '<primary>{player}</primary> <text>has no stats to reset.'
+  stats-reset-confirm: '<error>This wipes the <bold>whole</bold> hunter leaderboard! Run <cmd>/bounty resetstats all confirm</cmd> <error>to continue.'
+  stats-reset-all: '<text>Hunter leaderboard reset. Cleared stats of <secondary>{count}</secondary> <text>players.'
   click-add: '<secondary>Click here</secondary> <text>to add to the bounty on <primary>{player}</primary> <text>and type an amount.'
 
   # --- /bounty top, stats, breakdown
@@ -188,4 +192,5 @@ messages:
   help-admin:
     - '<cmd>/bounty server \<player> \<amount> <muted>- add a free bounty (admin)'
     - '<cmd>/bounty remove \<player> <muted>- remove a bounty and refund (admin)'
+    - '<cmd>/bounty resetstats \<player|all> <muted>- reset hunter stats / leaderboard (admin)'
     - '<cmd>/bounty reload <muted>- reload config (admin)'

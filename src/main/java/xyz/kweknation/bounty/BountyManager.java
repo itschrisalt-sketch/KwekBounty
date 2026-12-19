@@ -238,6 +238,21 @@ public final class BountyManager {
         save();
     }
 
+    /** Resets one player's stats. Returns false if they had none. */
+    public boolean resetStats(UUID id) {
+        boolean had = stats.remove(id) != null;
+        if (had) save();
+        return had;
+    }
+
+    /** Wipes every player's stats (the leaderboard). Returns how many players were reset. */
+    public int resetAllStats() {
+        int n = stats.size();
+        stats.clear();
+        save();
+        return n;
+    }
+
     /** Hunters ranked by total earnings. */
     public List<Map.Entry<UUID, Stats>> topHunters(int limit) {
         List<Map.Entry<UUID, Stats>> list = new ArrayList<>();
