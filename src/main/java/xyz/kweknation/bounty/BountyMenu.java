@@ -207,7 +207,7 @@ public final class BountyMenu implements InventoryHolder {
             return;
         }
         if (slot == CLOSE) {
-            Bukkit.getScheduler().runTask(plugin, player::closeInventory);
+            Bukkit.getScheduler().runTask(plugin, () -> player.closeInventory());
             return;
         }
         if (slot == TOP) {
