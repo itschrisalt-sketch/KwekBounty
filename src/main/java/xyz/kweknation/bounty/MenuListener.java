@@ -14,7 +14,7 @@ public final class MenuListener implements Listener {
         event.setCancelled(true);
         if (!(event.getWhoClicked() instanceof Player player)) return;
         if (event.getClickedInventory() == null || !event.getClickedInventory().equals(event.getInventory())) return;
-        menu.handleClick(player, event.getSlot());
+        menu.handleClick(player, event.getSlot(), event.getClick());
     }
 
     @EventHandler
